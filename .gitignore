@@ -1,0 +1,29 @@
+# macOS and Windows
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and AI agent settings: personal, and the skill must stay agent-agnostic
+.kiro/
+.claude/
+.cursor/
+.agents/
+.vscode/
+.idea/
+
+# Eval runs and test apps: generated output, often with dependencies and databases
+*-workspace/
+/Apps/
+
+# Tools you might install locally, such as the skills-ref validator
+node_modules/
+.venv/
+__pycache__/
+
+# Packaged skills and logs
+*.skill
+*.log
+
+# Secrets never belong in this repo
+.env
+.env.*
