@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "khindie": {
+      "source": { "source": "directory", "path": "C:\\ProgramData\\KhindieBridge" }
+    }
+  },
+  "enabledPlugins": {
+    "khindie-bridge@khindie": true
+  }
+}

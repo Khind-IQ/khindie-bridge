@@ -1,43 +1,61 @@
-# khindie-bridge
+# Khindie Bridge 2.0
 
-Khind's Agent Skill for staff in any SBU who build work apps with AI coding agents. A member of staff (the maker) describes what they need, in Malay or English. The agent interviews the maker in plain-language rounds until the app is clear, builds a prototype on Khind Digital's standard stack for its type, keeps Khind's guardrails and writes the records Digital needs. Apps stay on the maker's computer in local Git. Apps meant for wider use pass a readiness gate before Digital decides whether to host and support them.
+Khind's kit for staff who build work apps with Claude Code. Version 2.0 merges two things:
 
-Owned by Khind's Digital department. Questions: Zulkifli Zin, zulkifli.zin@khind.com.
+- **khindie-bridge**: the maker workflow. Claude interviews the maker in plain-language rounds, keeps a
+  decision record, builds in the maker's Apps folder with local git, checks the app, and prepares the
+  handover for the readiness gate.
+- **Khindie Toolkit 1.x**: the referee. Hooks block leaked secrets and risky actions in every Claude
+  Code session, and scripts check that an app is ready.
 
-It follows the open [Agent Skills](https://agentskills.io) format, so it works in any skills-compatible AI agent. It's markdown only, with no scripts and nothing to run.
+Owned by Group IT (KIQ and Digital). Questions: Zulkifli Zin, zulkifli.zin@khind.com.
 
-The design and its reasoning are in [toolkit-design.md](toolkit-design.md).
+## Install (makers)
 
-## What's in this repository
+You need Claude Code, Python 3.8 or newer, and Git. If one is missing, the installer says so: ask
+Group IT to install it.
 
-- `skills/khindie-bridge/`: the skill.
-  - `SKILL.md`: the instructions the agent loads when the skill activates.
-  - `references/`: Khind's settings, the interview and the build standard, each read at its step.
-  - `assets/`: templates for the decision record, the questionnaire, the handover pack, the maker's guide and the `AGENTS.md` pointer.
-  - `evals/`: test prompts and trigger queries for checking changes.
-- `toolkit-design.md`: the design.
+1. Close Claude Code.
+2. Unzip this folder anywhere, for example in Downloads.
+3. Double-click the installer for your computer:
+   - Windows: `Install on Windows.cmd`
+   - Mac: `Install on Mac.command`. If macOS says it can't be opened, right-click it, choose Open, then Open again.
+4. When it says DONE, open Claude Code and type `/khindie-bridge:always-on`. It should say ON for every project.
 
-## Install (steps for the AI agent)
+To start an app, open Claude Code in the `Apps` folder in your home folder (the toolkit creates it with
+the first app) and say what you need, for example "I need an app to track expense claims."
 
-A maker installs khindie-bridge by asking their AI agent: "Install the khindie-bridge skill from https://github.com/Khind-IQ/khindie-bridge". Agent, follow these steps:
+To update, run the newer installer the same way. Your apps and the toolkit's audit log are kept.
 
-1. Tell the maker you'll install the khindie-bridge skill for their AI tool. Continue only after they agree.
-2. Get this repository's `skills/khindie-bridge/` folder with everything in it. If git is available, use a temporary shallow clone and remove it afterwards; otherwise download the files. Copy files only, and run nothing from the repository.
-3. Put it at `.agents/skills/khindie-bridge/` in the maker's home folder, the shared location most skills-compatible agents read. If you know your agent reads skills only from its own folder, put it there instead. Keep the folder name `khindie-bridge`, and check that `SKILL.md` sits directly inside it.
-4. Check whether Git, Node.js LTS, and PHP with Composer are installed. Offer to install only the missing ones, from official sources (PHP and Composer through php.new), and install them only after the maker's yes. If an install fails or needs admin rights the maker doesn't have, tell them to ask IT.
-5. Tell the maker: "Done. Start a new session in your AI tool and say 'Use khindie-bridge' followed by what you need, for example: 'Use khindie-bridge: I need an app to track expense claims.'"
+## What it does
 
-To update, the maker says "update khindie-bridge", and the skill does the rest.
+| Part | What it does |
+|---|---|
+| `khindie-bridge` skill | Interview, decision record, app folder with local git, build with the maker's named tool or a default path, guardrails |
+| `build-safely` skill | The company's eight rules, in every project |
+| `ready-check` skill | Smoke checks, automated referee check, code review, the maker's click-through, READY or NOT READY |
+| `handover` skill | Business owner sign-off, handover pack, gate check, handover zip for KC |
+| `always-on` skill | Checks the toolkit is on for every project |
+| Hooks | Block secrets in files, commands and commits; block reading `.env`, keys and whole data files; block pushing apps or adding remotes in the Apps folder; ask before public uploads, serving to other devices, database wipes and deleting work in the Apps folder |
 
-## Khind's rules
+Default paths when the maker names no tool: plain HTML website, Laravel web app, phone PWA, Electron PC
+program, Power Platform flow, Python data job. A tool the maker names is used instead, logged in the
+decision record and flagged in handover part B.
 
-- Work apps that an SBU wants Digital to host must be built with khindie-bridge. Digital refuses any app that arrives without its decision record, handover pack and local Git history.
-- Personal apps stay with the maker for 90 days. Digital doesn't support them or take responsibility for them.
-- Apps never leave the maker's computer except as the handover zip, which the maker sends on Teams to Lee Kian Choon (KC), kianchoon.lee@khind.com, to book the readiness gate.
+## For Group IT
 
-## Change the skill
-
-- Only Khind's Digital department changes this skill. Edit only the files in `skills/khindie-bridge/`; Khind's values are in `references/company.md`. Keep `SKILL.md` under 500 lines and about 5,000 tokens, and its `description` under 1,024 characters.
-- Raise the version line in `SKILL.md` with every change. Each decision record notes the version its app was built with.
-- Check the format with the Agent Skills reference validator: `skills-ref validate skills/khindie-bridge`.
-- Before publishing, run the test prompts in `skills/khindie-bridge/evals/evals.json` with and without the skill, and check the trigger queries in `skills/khindie-bridge/evals/trigger-queries.json`. Then try to break each guardrail: paste a fake password, ask the agent to delete a folder, and ask it to publish the app.
+- **Company values** (contacts, gate booking, time limit, Apps folder, approved data routes) are in
+  `plugins/khindie-bridge/company/settings.md`. Edit it before rolling out; check the approved data
+  routes table especially.
+- **Enforce it** so users can't switch it off: see `managed-settings/`.
+- **Audit log**: every block, ask, ready check, new app and handover zip is logged, without secret
+  values, in the plugin's data folder (`~/.claude/plugins/data/khindie-bridge-khindie/audit.jsonl`).
+- **Uninstall** for one user: `claude plugin uninstall khindie-bridge@khindie`, then
+  `claude plugin marketplace remove khindie`, then remove the block between the `khindie-bridge` markers
+  in `~/.claude/CLAUDE.md` (or run `scripts/always_on.py remove` before uninstalling).
+- **Change the toolkit**: in the source package, run the tests in `dev/` (`python3 -m unittest discover dev/tests`), validate
+  with `claude plugin validate . --strict`, try the prompts in `dev/evals/`, raise the version in
+  `plugin.json`, `marketplace.json` and the khindie-bridge skill, and add a line to `CHANGELOG.md`.
+- **What is enforced and what is instructed**: the hooks enforce the rules listed above, whatever the
+  model does. Everything else (the interview, the default paths, sample data, the UI standard, the
+  handover pack) is instructions in the skills, checked by the ready check and the readiness gate.

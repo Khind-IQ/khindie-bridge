@@ -1,0 +1,9 @@
+{
+  "name": "khindie-bridge",
+  "displayName": "Khindie Bridge",
+  "version": "2.0.0",
+  "description": "Khind's kit for staff who build work apps with Claude Code. The khindie-bridge workflow interviews the maker, builds on Group IT's standard stack, runs the ready check and prepares the handover for the readiness gate. Hooks block secrets from being written, read into chat or committed, keep real records out of the chat, and ask before data goes public, apps get pushed or files get deleted.",
+  "author": { "name": "KHIND IQ (Group IT)" },
+  "license": "UNLICENSED",
+  "keywords": ["citizen-developer", "guardrails", "secrets", "handover", "governance", "laravel", "power-platform", "python", "khind"]
+}
