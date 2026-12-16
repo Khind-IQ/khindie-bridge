@@ -1,0 +1,110 @@
+[
+  {
+    "query": "my boss wants a simple tool where our team logs customer complaints and sees which ones are still open. i'm not a coder, can you make it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Saya nak buat app untuk track stok sampel produk dalam team saya, boleh tolong?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use khindie-bridge: I want a calculator for my own overtime pay, based on the hours I enter each week",
+    "should_trigger": true
+  },
+  {
+    "query": "can you open the expense-claims app in my Apps folder and add a field for the project code?",
+    "should_trigger": true
+  },
+  {
+    "query": "the review team sent my visitor-log app back saying the lists have no empty messages and it breaks on phones. can you fix it so I can resubmit?",
+    "should_trigger": true
+  },
+  {
+    "query": "every friday I paste our inventory export (Item, Qty, Location) into a sheet to see what's running low. could AI turn that into a small app for me?",
+    "should_trigger": true
+  },
+  {
+    "query": "how do I hand my meeting-room booking app over to Digital so they can host it for the whole office?",
+    "should_trigger": true
+  },
+  {
+    "query": "I made a personal sales dashboard about three months ago, is it expired now and what do I do?",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm in finance, not IT. Could you build us a small app to track supplier invoices and who approved them? It's for our 5-person team.",
+    "should_trigger": true
+  },
+  {
+    "query": "we track staff training in a shared excel file and it's a mess. can we turn it into a proper little system with reminders?",
+    "should_trigger": true
+  },
+  {
+    "query": "I need something on my phone to tick off a daily equipment checklist at the warehouse, nothing fancy",
+    "should_trigger": true
+  },
+  {
+    "query": "can you make a simple page for my team with our office opening hours, the parking rules and who to call for IT help? nothing fancy",
+    "should_trigger": true
+  },
+  {
+    "query": "our drivers want something on their phone home screen to log fuel stops at the end of each shift. not a big system, just simple",
+    "should_trigger": true
+  },
+  {
+    "query": "Refactor the PaymentService in our Laravel monorepo to dispatch queued jobs; the feature tests are in tests/Feature/Payments",
+    "should_trigger": false
+  },
+  {
+    "query": "write an excel formula that sums revenue by region from columns A and D of my sales sheet",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the difference between Laravel Blade and Livewire, and which should a new project use?",
+    "should_trigger": false
+  },
+  {
+    "query": "make me a tetris game in javascript I can play with my kids this weekend",
+    "should_trigger": false
+  },
+  {
+    "query": "review this pull request for security issues: github.com/acme/billing-api/pull/42",
+    "should_trigger": false
+  },
+  {
+    "query": "I'm a developer on the Digital team. The leave-requests app we were handed needs PostgreSQL set up for staging, what goes in the .env?",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a GitHub Actions workflow that deploys our Next.js marketing site to Vercel on every push to main",
+    "should_trigger": false
+  },
+  {
+    "query": "can you summarise the new HR leave policy PDF in my Downloads into five bullet points for my team?",
+    "should_trigger": false
+  },
+  {
+    "query": "build a Power BI report from our sales dataset with revenue by region and a monthly trend line",
+    "should_trigger": false
+  },
+  {
+    "query": "change the khindie-bridge skill so the interview asks for the maker's department before their name",
+    "should_trigger": false
+  },
+  {
+    "query": "Use khindie-bridge: saya nak buat senarai semak keselamatan untuk team saya guna telefon",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to build it in Power Apps: an approval flow for our purchase requests, can you help me through it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Group IT gave me a read-only Redshift account, can you connect my sales dashboard app to it?",
+    "should_trigger": true
+  },
+  {
+    "query": "what does this python error mean: KeyError: 'Region'",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,32 @@
+# Secrets: never commit (Khindie Bridge)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+client_secret*.json
+service-account*.json
+secrets/
+# Local data, imports and logs
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+imports/
+exports/
+storage/app/private/
+# Toolkit working files
+.scaffold/
+*-handover.zip
+# Dependencies and builds
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+dist/
