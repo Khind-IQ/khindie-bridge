@@ -10,6 +10,7 @@ Desktop.ini
 .agents/
 .vscode/
 .idea/
+.github/modernize/
 
 # Eval runs and test apps: generated output, often with dependencies and databases
 *-workspace/
